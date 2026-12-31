@@ -17,3 +17,24 @@ def test_root_deve_retornar_ola_mundo():
 
     # Assert
     assert responce.json() == {'message': 'Hello world!'}
+
+
+def test_html():
+    client = TestClient(app)
+
+    response = client.get('/msg')
+
+    assert (
+        """
+
+    <!DOCTYPE html>
+    <html>
+    <body>
+
+    <h1> Olá mundo </h1>
+
+    </body>
+    </html>
+"""
+        in response.text
+    )
